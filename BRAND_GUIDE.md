@@ -11,11 +11,11 @@
 | Surface | Format | Example |
 |---|---|---|
 | **GitHub Org** | `AllieWays` | `github.com/AllieWays` |
-| **GitHub Repo** | Clean mod name / slug (no `AllieWays-` prefix) | `github.com/AllieWays/EngineSaveManager` |
+| **GitHub Repo** | `<Game>-<ToolName>` | `github.com/AllieWays/Fallout4-GrassCacheControl` |
 | **Org Infra Repos** | `AllieWays-<Role>` | `AllieWays-Brand`, `AllieWays-Boilerplate` |
-| **Nexus Mod Title** | `AllieWays - <Display Name>` | `AllieWays - Engine Save Manager` |
-| **MO2 / Archive** | `AllieWays - <Display Name> vX.Y.Z` | `AllieWays - Engine Save Manager v1.2.0` |
-| **DLL / ESP** | `AllieWays_<Name>` or existing canonical ID | `EngineSaveManager.dll` (keep legacy names stable on updates) |
+| **Nexus Mod Title** | `AllieWays - <Display Name>` | `AllieWays - Grass Cache Control` |
+| **MO2 / Archive** | `AllieWays - <Display Name> vX.Y.Z` | `AllieWays - Grass Cache Control v2.2.0` |
+| **DLL / ESP** | Existing canonical ID (stable on updates) | `SeasonGrassCache.dll`, `EngineSaveManager.dll` |
 
 > **Why spaces on Nexus?** Search tokenization. `AllieWays - Grass Manager` matches both `AllieWays` and `grass manager` cleanly without turning the title into a single hyphenated token.
 
