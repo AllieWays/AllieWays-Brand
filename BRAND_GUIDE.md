@@ -40,3 +40,4 @@
 - **Recommended Mods** — Companion or synergy mods that pair cleanly with the release.
 - **Credits & Inspiration** — Attribution for upstream libraries/frameworks and any mods that inspired features, formats, or UX.
 - **Upgrade / Breaking Notice** — Call out renamed DLLs, removed files, or config migrations above the changelog.
+- **No inline `[code]` in Nexus BBCode** — Nexus renders `[code]` as a block-level box; use `[b]` or `[i]` inline and reserve `[code]` for standalone multi-line snippets/INI blocks only.
