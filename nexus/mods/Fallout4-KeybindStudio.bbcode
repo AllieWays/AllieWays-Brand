@@ -1,9 +1,66 @@
 [center][img]https://raw.githubusercontent.com/AllieWays/AllieWays-Brand/main/assets/banners/allieways-banner.jpg[/img]
 
 [b][size=6]AllieWays - Fallout 4 Keybind Studio[/size][/b]
-[size=3][i]Part of the AllieWays modding suite by Allison Payne[/i][/size]
+[size=3][i]Live HUD Overlay · Interactive Controller & KB+M Maps · Conflict Resolver · Preset Manager[/i][/size]
 
 [url=https://github.com/AllieWays/Fallout4-KeybindStudio]Source Code (GitHub)[/url] | [url=https://github.com/AllieWays/Fallout4-KeybindStudio/issues]Report a Bug[/url] | [url=https://github.com/AllieWays/Fallout4-KeybindStudio/releases]Releases[/url][/center]
+
+[line]
+
+[b][size=4]UPGRADING FROM v1.1.3 OR EARLIER[/size][/b]
+[color=#f87171][b]Important:[/b][/color] If you use the optional F4SE plugin, remove the old [code]F4SE/Plugins/FO4KeybindStudioLive.dll[/code] before installing [code]AllieWays_KeybindStudioLive.dll[/code]. The desktop installer updates cleanly in place.
+
+[line]
+
+Tired of guessing which mod stole F8, forgetting your Workshop hotkeys, or digging through a dozen INI and MCM files just to remap one button? [b]AllieWays - Fallout 4 Keybind Studio[/b] scans your active Fallout 4 load order (MO2, Vortex, or manual install), maps every control onto clean visual diagrams, highlights conflicts, and optionally follows your live in-game state in real time.
+
+[size=4][b]WHAT'S NEW IN v1.1.4[/b][/size]
+[list]
+[*][b]Rebranded under AllieWays:[/b] Moved to [url=https://github.com/AllieWays/Fallout4-KeybindStudio]AllieWays/Fallout4-KeybindStudio[/url] with standardized release artifacts ([code]AllieWays-Fallout4-KeybindStudio-Setup-v1.1.4.exe[/code] and [code]AllieWays-Fallout4-KeybindStudio-F4SE-v1.1.4.zip[/code]).
+[*][b]F4SE DLL renamed:[/b] [code]FO4KeybindStudioLive.dll[/code] -> [code]AllieWays_KeybindStudioLive.dll[/code] (named pipe unchanged).
+[*]Includes the [b]v1.1.3[/b] Win32 Job Object sidecar cleanup fix and [b]v1.1.2[/b] Vortex / manual Data install support.
+[/list]
+
+[size=4][b]Key Features[/b][/size]
+[list]
+[*][b]Standalone Desktop App (Zero Python Required):[/b] Powered by a lightweight Tauri v2 shell with a bundled backend sidecar. Run the Windows setup wizard with zero external dependencies.
+[*][b]Live In-Game Overlay (Optional F4SE Plugin):[/b] Pairs with [code]AllieWays_KeybindStudioLive.dll[/code] over a lightweight read-only named pipe to switch automatically between [i]Exploration, Combat, Armed, Stealth, Workshop, Scene, LooksMenu, VATS, Lockpick,[/i] and [i]Pause Menu[/i].
+[*][b]Pin Top, Click-Through & Opacity:[/b] Pin the studio over your game, toggle [b]Click-Through[/b] anytime with the global hotkey [b]Ctrl+Shift+F9[/b], and dial hardware-accelerated window opacity from [b]30% to 100%[/b].
+[*][b]Interactive Visual Maps:[/b] Full-width Keyboard (with F1-F12 and full L/R modifier row), Nav + Numpad + Mouse panel, and switchable [b]Xbox / PlayStation (DualSense) / Steam[/b] controller diagrams.
+[*][b]Smart Context Scoping & Broad Mod Coverage:[/b] Automatically maps all 33 [i]CustomControlMap.txt[/i] contexts, [b]Place Everywhere[/b] (all 34 Workshop keys), [b]AAF[/b] (24 hotkeys), [b]MCM keybinds.json[/b] (including unbound entries), and auto-scanned F4SE plugin INIs/TOMLs — with stale disabled-mod entries trimmed automatically.
+[*][b]Auto: In-Game HUD Theme:[/b] Reads your [i]iHUDColor[/i], [i]fPipboyEffectColor[/i], and Power Armor colors directly from [i]Fallout4Prefs.ini[/i], plus 5 built-in themes ([i]Pip-Boy Green, Mojave Amber, Vault-Tec Blue, Nuka Quantum, Vault Manual[/i]).
+[*][b]Full Editor Mode Tabs:[/b]
+[list]
+[*][b]Conflicts & Overlap Resolver:[/b] Separates real gameplay warnings from safe gesture/context overlaps, with 1-click and bulk auto-fixes.
+[*][b]Presets:[/b] Apply suggested load-order presets or snapshot, apply, and manage your own custom presets (with automatic backups).
+[*][b]Bindings & MCM Editor:[/b] Searchable inline key editor across active binds and unbound MCM entries.
+[*][b]Paths:[/b] Configure and validate your Fallout 4, MO2 (optional), Vortex/manual Data folder, profile, and override Settings mod paths.
+[/list]
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*][b]Desktop App:[/b] Run [code]AllieWays-Fallout4-KeybindStudio-Setup-v1.1.4.exe[/code] anywhere you like.
+[*][b]Optional Live Sync (F4SE Plugin):[/b] Install [code]AllieWays-Fallout4-KeybindStudio-F4SE-v1.1.4.zip[/code] through MO2/Vortex like any normal F4SE mod. It is strictly read-only and touches no saves or plugins. (Borderless Windowed mode recommended when using Pin Top / Click-Through.)
+[*]Launch Fallout 4 Keybind Studio — it detects your MO2/Vortex/manual setup automatically (or customize it in the [b]Paths[/b] tab).
+[/list]
+
+[size=4][b]Overlay Controls[/b][/size]
+[list]
+[*][b]Pin Top:[/b] Keep the studio window above Fallout 4 (use Borderless Windowed mode).
+[*][b]Click-Through (Ctrl+Shift+F9):[/b] Pass mouse input straight through to the game. Press [b]Ctrl+Shift+F9[/b] anywhere to regain mouse control.
+[*][b]Opacity Slider:[/b] Adjust window transparency (30%-100%) for clean on-screen overlay use.
+[/list]
+
+[size=4][b]Safety & Backups[/b][/size]
+[list]
+[*]Every keybind edit, conflict fix, and preset application creates a timestamped backup inside [i]keybinds_backups/[/i].
+[*][code]AllieWays_KeybindStudioLive.dll[/code] is read-only — it only streams active context flags over a local Windows named pipe.
+[/list]
+
+[size=4][b]Source Code & Releases[/b][/size]
+Source code, automated CI builds, and release checksums are available on GitHub:
+[url=https://github.com/AllieWays/Fallout4-KeybindStudio]https://github.com/AllieWays/Fallout4-KeybindStudio[/url]
 
 [line]
 
