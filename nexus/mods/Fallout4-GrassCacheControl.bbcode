@@ -7,13 +7,28 @@
 
 [line]
 
-[b]What's New in v2.2.0[/b]
+[b][size=4]Upgrading from v2.0.1 / v2.1.0[/size][/b]
+[color=#f87171][b]Important:[/b][/color] Remove the old [code]F4SE/Plugins/SeasonGrassCache.dll[/code] before installing [code]AllieWays_GrassCacheControl.dll[/code] so both plugins don't run at the same time. Your existing [code]SeasonGrassCache.ini[/code] and MCM settings carry over unchanged.
+
+[line]
+
+[b][size=4]Changelog[/size][/b]
+
+[b]v2.2.1 (2026-12-29)[/b]
 [list]
-[*][b]Rebranded to AllieWays - Grass Cache Control (GCC)[/b] — existing [i]SeasonGrassCache.dll[/i] filename stays unchanged for drop-in upgrades.
-[*]Unified D3D11 F4SE 3-tier LOD grass renderer with BC5 normal-map relief lighting, NiAlphaProperty alpha-test & tangent TBN parsing, and closest-first cell sorting.
-[*]Post-water [code]rt0=10[/code] exit pass, unconditional world [code]z=0.01..1.00[/code] hardware-depth viewport fix, and live FO4CS weather/fog curve tuning (including dawn/dusk sun attenuation and morning haze).
-[*]Pause/Pip-Boy/VATS exit guards and dirty-cached GPU instance buffers.
-[*]Creation Engine CW Z-rotation fix + ACTI volume/zone/sound filters in the offline [code].gid[/code] generator.
+[*][b]Standardized AllieWays output naming:[/b] DLL renamed to [code]AllieWays_GrassCacheControl.dll[/code] and release archives renamed to [code]AllieWays-GrassCacheControl-F4SE-v2.2.1.zip[/code], [code]AllieWays-GrassCacheControl-Generator-v2.2.1.zip[/code], and [code]AllieWays-GrassCacheControl-xEditScanner-v2.2.1.zip[/code].
+[*]Existing [code]SeasonGrassCache.ini[/code] / MCM config paths preserved for seamless upgrades.
+[/list]
+
+[b]v2.2.0 (2026-12-29)[/b]
+[list]
+[*]Rebranded project to [b]AllieWays - Grass Cache Control (GCC)[/b].
+[*]Unified D3D11 F4SE 3-tier LOD grass renderer with BC5/DDS [code]*_n.dds[/code] normal-map relief lighting, NIF vertex normal/color parsing, [code]NiAlphaProperty[/code] alpha-test, and [code]VF_TANGENT[/code] TBN support.
+[*]Tier-2 ambient sky-light blending and live FO4CS weather/fog curve tuning (dawn/dusk sun attenuation, morning haze curve [code]2800/12000 → 450/4200[/code], clear [code]liveFogCol[/code] floor [code]0.80[/code], Reinhard daytime shoulder).
+[*]Post-water [code]rt0=10[/code] exit draw waits for the forward-transparent pass so water cannot overwrite grass and eliminates [code]rt0=10[/code] strobing.
+[*]Unconditional world [code]z=0.01..1.00[/code] viewport enforcement on hardware-depth passes; [code]WRAP[/code] color sampling to match vanilla NIF UVs.
+[*]Pause/Pip-Boy grass visibility, VATS exit guard, [code]LockpickingMenu[/code] skip, and dirty-cached GPU instance buffers with closest-first cell sorting.
+[*]Offline generator: fixed Creation Engine CW Z-rotation sign in exclusion boxes, added [code]ACTI[/code] volume/zone/sound filters, and bumped [code]object-margin[/code] [code]8 → 28[/code].
 [/list]
 
 [line]
