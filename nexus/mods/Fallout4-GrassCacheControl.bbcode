@@ -7,29 +7,127 @@
 
 [line]
 
-[b][size=4]Upgrading from v2.0.1 / v2.1.0[/size][/b]
-[color=#f87171][b]Important:[/b][/color] Remove the old [code]F4SE/Plugins/SeasonGrassCache.dll[/code] before installing [code]AllieWays_GrassCacheControl.dll[/code] so both plugins don't run at the same time. Your existing [code]SeasonGrassCache.ini[/code] and MCM settings carry over unchanged.
+[b][size=4]UPGRADING FROM v2.0.1 / v2.1.0[/size][/b]
+[color=#f87171][b]Important:[/b][/color] Remove the old [code]F4SE/Plugins/SeasonGrassCache.dll[/code] before installing [code]AllieWays_GrassCacheControl.dll[/code] so both plugins do not run simultaneously. Your existing [code]SeasonGrassCache.ini[/code] and MCM settings carry over unchanged.
 
 [line]
 
-[b][size=4]Changelog[/size][/b]
+[i]"Who you gonna call when your grass cache takes 6 hours, opens your Pip-Boy, and CTDs in Diamond City?"[/i]
 
-[b]v2.2.1 (2026-12-29)[/b]
+[b]AllieWays - Grass Cache Control (GCC)[/b] is a built-from-scratch offline [code].gid[/code] grass cache generator, xEdit worldspace scanner, and unified D3D11 pre-forward HDR grass renderer with 3-tier LOD shading, live FO4CS lighting, reactive wind & actor bending, 4-season routing, live Workshop grass clearing, and MCM configuration for Fallout 4 (`1.10.163` / `1.10.984` / `1.11.240` / VR).
+
+[size=4][b]QUICK START & INSTALLATION[/b][/size]
 [list]
-[*][b]Standardized AllieWays output naming:[/b] DLL renamed to [code]AllieWays_GrassCacheControl.dll[/code] and release archives renamed to [code]AllieWays-GrassCacheControl-F4SE-v2.2.1.zip[/code], [code]AllieWays-GrassCacheControl-Generator-v2.2.1.zip[/code], and [code]AllieWays-GrassCacheControl-xEditScanner-v2.2.1.zip[/code].
-[*]Existing [code]SeasonGrassCache.ini[/code] / MCM config paths preserved for seamless upgrades.
+[*][b]Offline Generator (Module 2 — required to generate caches):[/b] Python 3.10+ on PATH. [i]Mod Organizer 2 (2.5+)[/i] only if using the MO2 UI plugin; no mod manager required for the standalone CLI.
+[*][b]F4SE Plugin (Module 1 — optional):[/b] Fallout 4 Script Extender (F4SE), [b]Address Library for F4SE Plugins[/b], and [b]Runtime Database[/b]. [b]Fallout 4 Community Shaders[/b] is recommended (auto-detected live lighting for weather & time of day, with ENB and Vanilla fallback via MCM brightness sliders). Optional: a seasons mod (e.g., Seasons Change) if using seasonal subfolders.
+[*][b]xEdit Worldspace Scanner (Module 3 — optional):[/b] FO4Edit / xEdit (only needed if you want to export a custom worldspace manifest for modded worldspaces).
 [/list]
 
-[b]v2.2.0 (2026-12-29)[/b]
+[b]1. Generate Your Grass Cache (Module 2 — MO2 Plugin):[/b]
+[list=1]
+[*]Copy [b]plugins/grass_cache_generator.py[/b] into your MO2 [b]plugins\[/b] folder, and place [b]offline_gen.py[/b] and [b]season_rules.json[/b] inside [b]plugins\grass_cache_busters\[/b] (so MO2 only loads the main plugin file and does not throw a startup plugin init warning), then restart MO2.
+[*]Open [b]Tools -> Grass Cache Busters[/b].
+[*]Pick your worldspaces, toggle [b]Seasons[/b] (optional), adjust the [b]Density[/b] slider (default 1.00x), and click [b]Start Generation[/b]. (The MO2 plugin auto-passes [b]--data-dir[/b] and [b]--mods-root[/b] directly from MO2.)
+[*]Outputs go to [b]mods\Cache - Grass\Grass\[/b] (enable that mod in MO2). MO2's [b]"No valid game data"[/b] warning on the generated [b]Cache - Grass[/b] folder is normal and harmless — no .esp file is required!
+[/list]
+
+[b]1b. Generate Your Grass Cache (Module 2 — Standalone / Vortex / Manual):[/b]
+[code]python run_standalone.py --data-dir "C:\Games\Fallout 4\Data" --out-root "C:\Games\Fallout 4\Data\Grass" --seasons Autumn[/code]
+(Use [b]--flat[/b] instead of [b]--seasons[/b] if you do not use a seasons mod.)
+
+[b]2. Optional Unified Renderer & Seasonal Routing (Module 1 — F4SE Plugin + MCM):[/b]
+Install [b]AllieWays-GrassCacheControl-F4SE-v2.2.1.zip[/b] like any normal F4SE mod. It includes [code]AllieWays_GrassCacheControl.dll[/code], a zero-dependency MCM menu with persistent settings and live hot-reload, routes [b]Data\Grass\Winter|Spring|Summer|Autumn\[/b] automatically (Seasons.esm configured by default in [b]SeasonGrassCache.ini[/b]), and safely falls back to flat [b]Data\Grass\[/b] if you don't use seasons.
+
+[b]3. Optional Custom Worldspace Scanner (Module 3 — xEdit):[/b]
+Drop [b]Edit Scripts/WorldspacesWithGrass_FO4.pas[/b] into your FO4Edit [b]Edit Scripts\[/b] folder, run it against your load order, then click [b]Refresh Manifest[/b] in the MO2 plugin.
+
+[line]
+
+[size=4][b]WHAT'S NEW IN v2.2.1[/b][/size]
+[list]
+[*][b]Standardized AllieWays output naming:[/b] DLL renamed to [code]AllieWays_GrassCacheControl.dll[/code] and release archives renamed to [code]AllieWays-GrassCacheControl-F4SE-v2.2.1.zip[/code], [code]AllieWays-GrassCacheControl-Generator-v2.2.1.zip[/code], and [code]AllieWays-GrassCacheControl-xEditScanner-v2.2.1.zip[/code].
+[*]Existing [code]SeasonGrassCache.ini[/code] and MCM config paths remain unchanged so current user settings carry over seamlessly.
+[/list]
+
+[size=4][b]WHAT'S NEW IN v2.2.0[/b][/size]
 [list]
 [*]Rebranded project to [b]AllieWays - Grass Cache Control (GCC)[/b].
 [*]Unified D3D11 F4SE 3-tier LOD grass renderer with BC5/DDS [code]*_n.dds[/code] normal-map relief lighting, NIF vertex normal/color parsing, [code]NiAlphaProperty[/code] alpha-test, and [code]VF_TANGENT[/code] TBN support.
-[*]Tier-2 ambient sky-light blending and live FO4CS weather/fog curve tuning (dawn/dusk sun attenuation, morning haze curve [code]2800/12000 → 450/4200[/code], clear [code]liveFogCol[/code] floor [code]0.80[/code], Reinhard daytime shoulder).
+[*]Tier-2 ambient sky-light blending and live FO4CS weather/fog curve tuning (dawn/dusk sun attenuation, morning haze curve [code]2800/12000 -> 450/4200[/code], clear [code]liveFogCol[/code] floor [code]0.80[/code], luminance-preserving Reinhard daytime shoulder).
 [*]Post-water [code]rt0=10[/code] exit draw waits for the forward-transparent pass so water cannot overwrite grass and eliminates [code]rt0=10[/code] strobing.
-[*]Unconditional world [code]z=0.01..1.00[/code] viewport enforcement on hardware-depth passes; [code]WRAP[/code] color sampling to match vanilla NIF UVs.
+[*]Unconditional world [code]z=0.01..1.00[/code] viewport enforcement on hardware-depth passes; [code]WRAP[/code] color sampling to match vanilla NIF UVs ([code]-0.30..1.46[/code]).
 [*]Pause/Pip-Boy grass visibility, VATS exit guard, [code]LockpickingMenu[/code] skip, and dirty-cached GPU instance buffers with closest-first cell sorting.
-[*]Offline generator: fixed Creation Engine CW Z-rotation sign in exclusion boxes, added [code]ACTI[/code] volume/zone/sound filters, and bumped [code]object-margin[/code] [code]8 → 28[/code].
+[*]Offline generator: fixed Creation Engine CW Z-rotation sign in exclusion boxes, added [code]ACTI[/code] volume/zone/sound filters, and bumped [code]object-margin[/code] [code]8 -> 28[/code].
 [/list]
+
+[size=4][b]WHAT'S NEW IN v2.1.0[/b][/size]
+[list]
+[*][b]3-tier LOD shading:[/b] Near ([b]0 -> 2,500u[/b]): wrapped sun, backlit subsurface translucency, per-instance tint variance, root AO, reactive bend, and subtle neutral-warm Pip-Boy light bounce; Mid ([b]2,500 -> 8,000u[/b]): wrapped sun, ambient, and tint variance; Far ([b]8,000 -> 18,432u[/b]): seamless sky haze dissolve with matched seam brightness.
+[*][b]Automatic lighting backend detection:[/b] Reads Fallout 4 Community Shaders live [b]SharedData (b5)[/b] lighting for real-time weather & time-of-day matching, with ENB and Vanilla fallbacks.
+[*][b]Reactive GPU grass bending & storm wind:[/b] The player plus the 5 closest actors/companions bend grass live on the GPU. Punchy default tuning: [b]Radius 132 / Strength 62 / Flatten 30 / Wind 4.0[/b].
+[*][b]New live MCM sliders:[/b] [b]HDR Grass Brightness[/b], [b]Mid/Far Brightness[/b] (up to [b]3.0[/b]), [b]Horizon Fog Blend[/b], [b]Pip-Boy Light Intensity[/b], and [b]Grass Density (Live Thinning)[/b] ([b]10%-100%[/b] flicker-free without regenerating your cache!).
+[*][b]Faster load-in:[/b] Caches the detected active sub-rect in [b]SeasonGrassCache.vp[/b] to eliminate the ~1.27s GPU readback stall after first launch.
+[*][b]MO2 Generator fix:[/b] Moved [b]offline_gen.py[/b] and [b]season_rules.json[/b] into [b]plugins\grass_cache_busters\[/b] to prevent MO2 startup plugin warnings.
+[/list]
+
+[size=4][b]CORE v2.0 FEATURES[/b][/size]
+[list]
+[*][b]Unified D3D11 pre-forward HDR grass renderer (0 -> 18,432u):[/b] Renders directly into Fallout 4's pre-forward HDR buffer with real hardware depth occlusion for hair, weapons, companions, terrain, and buildings. No longer requires Grass Cache Breaker.
+[*][b]Exact viewport & depth lock:[/b] Preserves Fallout 4's [b]MinDepth=0.01[/b] and dynamically locks the active FSR/DRS sub-rect viewport using [b]Main::WorldRootCamera()[/b], keeping grass anchored across 1st/3rd person and camera pitch changes.
+[*][b]Unified Mode auto-INI:[/b] Automatically disables vanilla [b]bAllowCreateGrass/bDrawShaderGrass[/b] in memory when Unified Mode (NearFade=0) is active so you never see double grass.
+[*][b]Live native Workshop grass exclusion:[/b] Subscribes to Fallout 4's [b]ItemPlaced/ItemMoved/ItemDestroyed[/b] events so placed floors, walls, and furniture clear grass underneath them immediately with zero cache regeneration.
+[*][b]Zero-dependency MCM menu:[/b] Persistent settings with live hot-reload for fade distances, draw cap, Workshop clearance margin, debug visualization, and seasonal override.
+[*][b]Instant seasonal switching:[/b] Flushes and reloads 80 cells in ~20-47 ms (including 368k+ Summer instances) via Seasons Change or MCM Override Active Season.
+[*][b]Generator fixes:[/b] MO2 plugin auto-passes [b]--data-dir[/b] and [b]--mods-root[/b] (fixes GRAS=0 on non-default installs), warns if Fallout4.esm is missing, and bundles [b]season_rules.json[/b] + persistent benchmark logging.
+[/list]
+
+[size=4][b]WHY OFFLINE?[/b][/size]
+[list]
+[*][b]In-game generation (bGenerateGrassDataFiles=1):[/b] 5 hr 42 min for 2,086 files (~50% of Autumn only), high CTD/Pip-Boy/Survival risk, 10-20+ GB RAM.
+[*][b]Grass Cache Control (1 season, 1.0x-1.25x):[/b] ~11-26 min for 4,100+ files, zero game launch, zero CTDs, ~1 MB streaming RAM.
+[*][b]Grass Cache Control (all 4 seasons, 1.25x lush):[/b] 1 hr 51 min for 16,835 files / 1.66 GB, unattended overnight.
+[/list]
+
+[size=4][b]MEASURED GENERATION BENCHMARKS[/b][/size]
+
+[table][tr][th]Run / Season[/th][th]Files Written[/th][th]Output Size[/th][th]Total Time[/th][th]Notes[/th][/tr]
+[tr][td]In-game generation (Autumn, partial)[/td][td]2,086[/td][td]69.0 MB[/td][td]5 hr 42 min[/td][td]~50% of Autumn only; required game launch[/td][/tr]
+[tr][td]Offline — Winter (1.25x lush)[/td][td]3,634 (3,684 total)[/td][td]258.6 MB[/td][td]25.5 min[/td][td]Unattended, zero crashes[/td][/tr]
+[tr][td]Offline — Spring (1.25x lush)[/td][td]4,481 (4,487 total)[/td][td]338.1 MB[/td][td]27.0 min[/td][td]Unattended, zero crashes[/td][/tr]
+[tr][td]Offline — Summer (1.25x lush)[/td][td]4,571[/td][td]759.2 MB[/td][td]31.5 min[/td][td]Unattended, 15 max grass types/quad[/td][/tr]
+[tr][td]Offline — Autumn (1.25x lush)[/td][td]4,149 (4,176 total)[/td][td]307.0 MB[/td][td]26.0 min[/td][td]Unattended, zero crashes[/td][/tr]
+[tr][td][b]Offline — All 4 Seasons Combined[/b][/td][td][b]16,835[/b][/td][td][b]1.66 GB[/b][/td][td][b]1 hr 51 min[/b][/td][td]Full Commonwealth + Nuka-World + Far Harbor + Diamond City (~1 MB streaming RAM)[/td][/tr]
+[/table]
+
+[b]Full-Density Benchmark — 1.50x Lush / minGrassSize=20 (485 plugins, 43,256 cells, water & object culling enabled):[/b]
+
+[table][tr][th]Season[/th][th]Files Written (Total)[/th][th]Output Size[/th][th]Total Time[/th][th]Water / Object Culled[/th][/tr]
+[tr][td]Winter[/td][td]3,627 (3,714)[/td][td]324.6 MB[/td][td]53.4 min[/td][td]115.5M / 41.7M[/td][/tr]
+[tr][td]Spring[/td][td]4,458 (4,492)[/td][td]420.9 MB[/td][td]54.2 min[/td][td]141.3M / 41.7M[/td][/tr]
+[tr][td]Summer[/td][td]4,552 (4,573)[/td][td]932.5 MB[/td][td]63.5 min[/td][td]168.6M / 41.7M[/td][/tr]
+[tr][td]Autumn[/td][td]4,136 (4,195)[/td][td]384.5 MB[/td][td]56.9 min[/td][td]131.0M / 41.7M[/td][/tr]
+[tr][td][b]All 4 Seasons Combined[/b][/td][td][b]16,773 (16,974)[/b][/td][td][b]2.01 GB[/b][/td][td][b]3 hr 48 min[/b][/td][td][b]556.3M / 166.8M (723.1M total)[/b][/td][/tr]
+[/table]
+
+[size=4][b]THREE INDEPENDENT MODULES[/b][/size]
+[list=1]
+[*][b]AllieWays-GrassCacheControl-Generator[/b] — Offline streaming [code].gid[/code] generator with static object & water culling, [b]season_rules.json[/b] filtering, and benchmark logging. Includes both an MO2 plugin (Tools -> Grass Cache Busters, with live Density slider 0.50x-2.00x, worldspace picker, and optional Seasons checkboxes) and a standalone CLI ([b]run_standalone.py[/b]) for Vortex/Wrye Bash/manual installs.
+[*][b]AllieWays-GrassCacheControl-F4SE[/b] — Optional F4SE plugin ([b]AllieWays_GrassCacheControl.dll[/b] + [b]SeasonGrassCache.ini[/b] + MCM config) featuring the unified D3D11 pre-forward HDR grass renderer (0 -> 18,432u) with 3-tier LOD shading, live FO4CS lighting, reactive wind & actor bending, live native Workshop exclusion, and dynamic [b]Data\Grass\Winter|Spring|Summer|Autumn\[/b] routing (Seasons.esm supported out of the box, configurable for any plugin/global). Gracefully falls back to flat [b]Data\Grass\[/b] without a seasons mod.
+[*][b]AllieWays-GrassCacheControl-xEditScanner[/b] — [b]WorldspacesWithGrass_FO4.pas[/b] for FO4Edit/xEdit to export a conflict-resolved [b]GrassWorldspaces-Manifest.json[/b] from custom worldspace mods.
+[/list]
+
+[b]AI Usage Disclosure:[/b] I am a software engineer with over a decade of experience. AI is a tool in my kit, albeit a powerful one.
+This project was directed, tested, and verified in-game by the author with AI coding assistance (used for rapid prototyping, binary format cross-checking, debugging, GitHub Actions/CI setup, and docs). The emblem, 4-season hero banner, and speed comparison infographic were generated with AI image tools; MO2 UI screenshots and all benchmark timings are real captures from the author's machine. All code is open-source under MIT and built directly from public source via GitHub Actions.
+
+[size=4][b]SOURCE & AUTOMATED BUILDS[/b][/size]
+[list]
+[*]GitHub: [url=https://github.com/AllieWays/Fallout4-GrassCacheControl]https://github.com/AllieWays/Fallout4-GrassCacheControl[/url]
+[*]Releases: [url=https://github.com/AllieWays/Fallout4-GrassCacheControl/releases]https://github.com/AllieWays/Fallout4-GrassCacheControl/releases[/url]
+[*]Release v2.2.1: [url=https://github.com/AllieWays/Fallout4-GrassCacheControl/releases/tag/v2.2.1]https://github.com/AllieWays/Fallout4-GrassCacheControl/releases/tag/v2.2.1[/url]
+[/list]
+All three module zips (including [code]AllieWays_GrassCacheControl.dll[/code]) are compiled and packaged automatically via GitHub Actions from public source, with [code]SHA256SUMS.txt[/code].
+
+[b]LICENSE:[/b] MIT
 
 [line]
 
