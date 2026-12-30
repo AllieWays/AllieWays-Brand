@@ -1,0 +1,74 @@
+[center][img]https://raw.githubusercontent.com/AllieWays/Fallout4-EngineSaveManager/main/docs/assets/banners/allieways-esm-banner-slim.jpg[/img]
+
+[b][size=6]AllieWays - Engine Save Manager[/size][/b]
+[size=3][i]Native F4SE Rotating Save Manager · No ESP · No Papyrus · Survival Safe[/i][/size]
+
+[url=https://github.com/AllieWays/Fallout4-EngineSaveManager]Source Code (GitHub)[/url] | [url=https://github.com/AllieWays/Fallout4-EngineSaveManager/issues]Report a Bug[/url] | [url=https://github.com/AllieWays/Fallout4-EngineSaveManager/releases]Releases[/url][/center]
+
+[line]
+
+[b]AllieWays - Engine Save Manager[/b] ([code]AllieWays_EngineSaveManager.dll[/code]) is a native F4SE rotating save manager for [b]Fallout 4 (1.11.240.0 AE)[/b] with [b]zero ESP slots[/b], [b]zero Papyrus scripts[/b], full [b]Survival Mode[/b] support, live in-game control via [b]DearModdingUI[/b], and a zero-offset runtime compatibility bridge for [b]Faster Saves[/b] + [b]Faster Papyrus[/b].
+
+[i]Positioning:[/i] Engine Save Manager does [b]not[/b] replace Fallout 4's binary save writer ([code]BGSSaveLoadManager::SaveGame[/code]). Raw save-write speed comes from Faster Saves / Faster Papyrus — Engine Save Manager delivers [b]safe main-thread scheduling, full in-game trigger control, runtime vanilla autosave suppression, and verified Faster Saves + Faster Papyrus coexistence[/b].
+
+[size=4][b]Key Numbers[/b][/size]
+[list]
+[*][b]0[/b] ESP/ESL plugin slots
+[*][b]0[/b] Papyrus scripts or VM overhead
+[*][b]0[/b] disk INI edits (runtime RAM suppression)
+[*][b]10[/b] configurable event/timer triggers ([code]combatEnd[/code], [code]workshopExit[/code], [code]questComplete[/code], [code]questStage[/code], [code]locationDiscovered[/code], [code]locationCleared[/code], [code]sleepStop[/code], [code]waitStop[/code], [code]loadScreen[/code], [code]periodic[/code]) + bindable manual hotkey
+[*][b]1–50[/b] character-linked rotating save slots
+[*][b]2.0s[/b] post-menu settle window + [b]<=45ms[/b] smooth-frame gate for automatic saves ([b]5.0s[/b] fallback cap; [b]0.35s[/b] manual post-menu settle)
+[*][b]100%[/b] live telemetry in DearModdingUI (next slot, last save ms, cooldown/periodic timers, pending save state, and [code]SaveCoordinator[/code] bridge state)
+[/list]
+
+[size=4][b]Why It's Safer Than Vanilla & Scripted Autosavers[/b][/size]
+[list]
+[*][b]Main-thread safe-point hook:[/b] Hooks [code]Main::OnIdle -> BGSSaveLoadManager::UpdateQueuedTasks[/code] ([code]0x00C33E6E[/code]) instead of dispatching via [code]F4SE::TaskInterface::AddTask[/code] on [code]BSJobThread[/code] workers, avoiding AB-BA deadlocks during save execution.
+[*][b]Character-linked rotation:[/b] Builds filenames via [code]BGSSaveLoadManager::BuildSaveGameFileName[/code] ([code]0x00BFCB20[/code]) so rotating saves appear under [b]Load -> Select Character[/b] and only prune older slots belonging to the same character.
+[*][b]Runtime [code]SaveCoordinator[/code] bridge:[/b] Automatically detects when both [code]FastSavingFallout.dll[/code] and [code]OpenPapyrusF4.dll[/code] are loaded and re-chains [code]IVMSaveLoadInterface::SaveGame[/code] ([code]vt2[1][/code]) at [code]kPostLoad[/code] so both sync and async background-thread VM saves invoke [code]OpenPapyrusF4::Hook_SaveGame[/code] cleanly around vanilla [code]VirtualMachine::SaveGame[/code] — preventing dropped Papyrus timers and Save #2+ deadlocks.
+[*][b]Orphan cleanup:[/b] Removes 0-byte [code].fos.tmp[/code] remnants after load or failed save attempts.
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]Fallout 4 ([b]1.11.240.0[/b] AE)
+[*]Fallout 4 Script Extender ([b]F4SE[/b])
+[*][b]DearModdingUI[/b] (for the in-game settings page, live telemetry, and hotkey binding)
+[*]Optional: [b]Faster Saves[/b] ([code]FastSavingFallout.dll[/code]) and/or [b]Faster Papyrus[/b] ([code]OpenPapyrusF4.dll[/code])
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Install [code]AllieWays-Fallout4-EngineSaveManager-F4SE-v1.2.0.zip[/code] via Mod Organizer 2 or Vortex like any normal F4SE plugin.
+[*]Open [b]DearModdingUI[/b] in-game to customize triggers, slot count (1–50), cooldowns, and your manual save hotkey.
+[*][i]Optional belt-and-suspenders INI tweak:[/i] Engine Save Manager suppresses vanilla autosaves and exit saves in RAM at runtime. If you also want protection before F4SE initializes, add [code]bSaveGameOnQuitToMainMenu=0[/code] under [code][General][/code] in [code]Fallout4Custom.ini[/code].
+[/list]
+
+[size=4][b]Recommended Mods[/b][/size]
+[list]
+[*][b]DearModdingUI[/b] — Clean in-game settings page, live telemetry, and hotkey binding.
+[*][b]Faster Saves[/b] & [b]Faster Papyrus[/b] — Optional; [code]SaveCoordinator[/code] bridges both automatically for faster, deadlock-free saves.
+[/list]
+
+[size=4][b]Credits & Inspiration[/b][/size]
+[list]
+[*][url=https://github.com/AbbieDoobie/commonlibf4rd-xmake]commonlibf4rd-xmake[/url] (AbbieDoobie) & CommonLibF4RD — F4SE plugin foundation.
+[*][url=https://github.com/Dear-Modding-FO4/DearModdingUI-API]DearModdingUI-API[/url] (Dear-Modding-FO4) — In-game settings & live telemetry UI.
+[*][url=https://github.com/stephenberry/glaze]glaze[/url] — Fast header-only JSON/config serialization.
+[/list]
+
+[b]AI Usage Disclosure:[/b] Directed, tested, and verified in-game by Allison Payne ([b]AllieWays[/b]) with AI coding assistance and AI-generated brand/media assets. All code is open-source under MIT and built directly from public source via GitHub Actions.
+
+[size=4][b]Source & Automated Builds[/b][/size]
+[url=https://github.com/AllieWays/Fallout4-EngineSaveManager]https://github.com/AllieWays/Fallout4-EngineSaveManager[/url]
+
+[b]LICENSE:[/b] MIT
+
+[line]
+
+[center][b][size=4]More from AllieWays[/size][/b]
+Clean, open-source engineering tools and fixes for Fallout 4, Skyrim SE/AE, Starfield, and Cyberpunk 2077.
+[url=https://github.com/AllieWays]AllieWays on GitHub[/url] • [url=https://github.com/AllieWays/AllieWays-Brand]Brand Hub[/url]
+
+[size=1]Built with love, coffee, and entirely too much time in xEdit and Ghidra.[/size][/center]

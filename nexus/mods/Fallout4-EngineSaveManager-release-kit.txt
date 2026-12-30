@@ -1,0 +1,27 @@
+=== NEXUS MOD LAUNCH KIT: AllieWays - Engine Save Manager (v1.2.0) ===
+
+TITLE:
+AllieWays - Engine Save Manager
+
+CATEGORY:
+Utilities (or Gameplay)
+
+VERSION:
+1.2.0
+
+SHORT DESCRIPTION (max 350 chars):
+Native F4SE rotating save manager for Fallout 4 AE — zero ESP slots, zero Papyrus scripts, Survival Mode safe. Adds 10 configurable triggers, runtime autosave/exit-save suppression, DearModdingUI live controls, and a zero-offset Faster Saves + Faster Papyrus compatibility bridge.
+
+SUGGESTED TAGS:
+Utilities for Players, Quality of Life, Fallout 4 Script Extender (F4SE), Anniversary Update Compatible, AI Assisted, AI Media
+
+PERMISSIONS & CREDITS BOX:
+AllieWays - Engine Save Manager (MIT License) — https://github.com/AllieWays/Fallout4-EngineSaveManager
+
+Credits & Inspiration:
+- AbbieDoobie (commonlibf4rd-xmake) — https://github.com/AbbieDoobie/commonlibf4rd-xmake
+- CommonLibF4RD contributors — F4SE plugin foundation
+- Dear-Modding-FO4 (DearModdingUI-API) — https://github.com/Dear-Modding-FO4/DearModdingUI-API
+- glaze (stephenberry) — https://github.com/stephenberry/glaze
+
+AI Usage Disclosure: Directed, tested, and verified in-game by Allison Payne (AllieWays) with AI coding assistance and AI-generated brand/media assets. All code is open-source under MIT and built from public source via GitHub Actions.
