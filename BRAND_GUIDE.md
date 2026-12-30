@@ -34,3 +34,9 @@
 ## Master Assets
 - **Banner (`16:9`):** `assets/banners/allieways-banner.jpg`
 - **Logo / Org Avatar (`1:1`):** `assets/logos/allieways-icon.jpg`
+- **Per-mod banners:** Keep composite/mod-specific banners inside each mod repo at `docs/assets/banners/` (slim header + 16:9 hero variants) so READMEs and Nexus raw links stay self-contained.
+
+## Required Page Sections (README & Nexus BBCode)
+- **Recommended Mods** — Companion or synergy mods that pair cleanly with the release.
+- **Credits & Inspiration** — Attribution for upstream libraries/frameworks and any mods that inspired features, formats, or UX.
+- **Upgrade / Breaking Notice** — Call out renamed DLLs, removed files, or config migrations above the changelog.
